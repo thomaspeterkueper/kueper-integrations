@@ -8,3 +8,6 @@ Admission: fail closed on missing policy or billing clearance; no direct publica
 
 ## Local handoff implementation (proposal)
 A trusted worker supplies a running task snapshot, registry snapshot, patch and explicit technical dependencies. The local adapter checks project/repository consistency and stores task UUID to queue ID links in the project database. Identical technical payloads share a queue entry. The adapter does not validate live leases, resolve task-bus dependencies, read or mutate Supabase, or authorize publication. A worker must independently verify its current claim before handoff and completion. Private state stays on the trusted host.
+
+## Trusted worker bridge (proposal)
+The bridge accepts an injected fresh authoritative reader and checks lease owner, token, expiration and explicit change permission. Local advisory reports expose linked queue states, never completion authority. Remote read and local write are not atomic; publication and completion require fresh independent validation. No live reader or remote lifecycle mutation is enabled. See docs/development/worker-bridge.md.
