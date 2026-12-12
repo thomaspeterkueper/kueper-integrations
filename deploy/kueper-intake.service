@@ -1,0 +1,31 @@
+[Unit]
+Description=KUEPER local patch intake
+After=network.target
+[Service]
+Type=simple
+User=kueper-intake
+Group=kueper-intake
+UMask=0077
+StateDirectory=kueper-integration
+StateDirectoryMode=0700
+LoadCredential=agents.json:/etc/kueper-integration/agents.json
+ExecStart=/usr/bin/python3 -B /opt/kueper-integration/agent_api.py --root /var/lib/kueper-integration --credentials %d/agents.json --port 8765
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+MemoryMax=512M
+TasksMax=32
+[Install]
+WantedBy=multi-user.target
