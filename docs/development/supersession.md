@@ -1,0 +1,5 @@
+# Explicit package supersession (v15.2, pilot only)
+
+An operator supplies a separately prepared replacement patch and a full new base. The patch is applied to an isolated Git index and its changed paths checked. The transaction preserves the old package, sets SUPERSEDED, inserts a new QUEUED package without old test evidence, and records the edge, actor, reason and timestamp. Identical retries return the same replacement ID. This is a local audit trail, not tamper-proof storage.
+
+Active batches, merged packages, independently existing replacements, incoming/outgoing technical dependencies and ecosystem-linked packages are rejected. The last two require a future reconciliation design; no silent link or dependency rewriting. Failed validation can leave an unreferenced content-addressed patch only if validation succeeded and later admission failed; no queue mutation occurs. Operator must verify remote provenance, semantic equivalence, authorization and new tests. No automatic rebase, remote write or publication. Existing planner excludes non-QUEUED packages.
