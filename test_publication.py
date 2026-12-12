@@ -10,7 +10,7 @@ class Client:
         p={'head':{'sha':H},'base':{'sha':B},'state':'open','draft':False,'mergeable':True}
         return p,[{'name':'ci','app':{'id':1},'head_sha':H,'status':'completed','conclusion':'success'}],[],p
 class Tests(unittest.TestCase):
-    def setUp(self): self.tmp=tempfile.TemporaryDirectory();self.p=Publication(self.tmp.name);configure(self.p.db,10000000,0)
+    def setUp(self): self.tmp=tempfile.TemporaryDirectory();self.p=Publication(self.tmp.name);configure(self.p.db,10000000,0);self.p.set_billing_hold(False,'test fixture',operator_confirmed=True)
     def tearDown(self): self.p.close();self.tmp.cleanup()
     def reserve(self): return self.p.reserve('a/b',1,H,B,approved=True,estimate=100)
     def test_requires_approval(self):

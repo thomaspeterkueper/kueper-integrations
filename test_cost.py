@@ -6,7 +6,7 @@ from backup import snapshot,restore
 from pathlib import Path
 class CostTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Publication(self.tmp.name);self.addCleanup(lambda: self.p.close())
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Publication(self.tmp.name);self.addCleanup(lambda: self.p.close());self.p.set_billing_hold(False,'test fixture',operator_confirmed=True)
     def reserve(self,n=100):return self.p.reserve('a/b',1,'a'*40,'b'*40,approved=True,estimate=n)
     def test_unconfigured(self): self.assertIsNone(self.reserve())
     def test_budget(self):
