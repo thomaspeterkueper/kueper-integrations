@@ -1,0 +1,2 @@
+# Development checkpoint
+v12 public baseline: 81 tests verified in GitHub CI. Local handoff adapter adds task-to-queue mapping; no live task bus, claim verification or completion calls. Project registration pending. Only trusted operators may submit snapshots; status fields are not proof of a lease. Technical dependencies are explicit queue IDs, not inferred task-bus dependencies. No remote publication authorization.
