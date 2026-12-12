@@ -1,0 +1,5 @@
+# v15.4 — rootless test execution prototype
+
+Use a dedicated unprivileged Linux account with rootless Podman and a locally provisioned digest-pinned image. No automatic pull, network, host credentials, Git socket, database or live repository mount. Supply only a disposable candidate export, not a Git clone or workspace ledger. The container copies read-only source into bounded temporary storage. The operator controls the image and command. The runner denies root or non-rootless Podman and never falls back to host execution.
+
+This is defense in depth, not a guarantee against hostile code. Runtime isolation tests on the actual node, SELinux/AppArmor, cgroup limits, storage/log quotas, sanitized environment and candidate export, separate service identity, cleanup reconciliation, and controller integration are required before untrusted execution. Output capture is truncated on read but temporary disk use is not yet bounded. Do not mount credentials or use public CI for private payloads. Existing trusted local runner is unchanged. No production service is installed or started. Tests check command construction and refusal paths only; no real container test yet.
