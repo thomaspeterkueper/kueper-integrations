@@ -1,0 +1,3 @@
+# Persistent billing hold
+
+The publication ledger defaults to held, including existing databases when first opened with this version. Explicit operator release with a reason is required in addition to the per-reservation approval and budget ceiling. The hold blocks new reservations, not already dispatched work. It does not enforce GitHub or Vercel platform billing or prevent agents bypassing the ledger. Local tests are unaffected. Existing publication tests must explicitly release the hold in their fixtures before exercising other admission rules; full regression pending. No remote dispatch or owner release performed.
