@@ -1,0 +1,5 @@
+# Advisory execution groups
+
+Use check_groups.group with the trusted registry and complete diff. Sharing defaults to denied. Only checks with explicit share_setup=true and identical setup identities can share a planned runner. Identical argv is deduplicated only when every participating check explicitly permits deduplication; retain all check IDs and legacy job keys. Different versions remain separate. Setup identity must represent the entire environment, including OS, image, package lock, working directory, environment, services, permissions and resource profile. Only independently reviewed stateless commands qualify; do not share stateful SQL, mutation, credentialed, or browser jobs merely because their runtime labels match.
+
+Counts are hypothetical compared with one setup per selected check, not measured billing or minutes. This module does not execute or dispatch, provision environments, verify check contexts, or authorize publication. A real executor must independently enforce identity, isolation, timeouts and evidence per check. Private manifests remain private. Eight new tests pending; last verified baseline 132 tests at c7c5449. No paid CI requested.
