@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "id": "noxia-synthetic-pilot",
+  "project": "NOXIA",
+  "title": "Ein neuer Horizont",
+  "kind": "fictional-concept",
+  "locale": "de",
+  "duration_seconds": 20,
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "source": {"kind": "synthetic-fixture", "generator": "media_prototype.py", "rights": "original-procedural-graphics", "visibility": "restricted", "review": "pending"},
+  "audio": "silent",
+  "shots": [
+    {"id": "arrival", "start": 0, "end": 7, "title": "Ein neuer Horizont", "subtitle": "NOXIA | Fiktive Konzeptszene", "evidence": "fiction"},
+    {"id": "habitat", "start": 7, "end": 14, "title": "Hier beginnt Alltag.", "subtitle": "Leben jenseits der Erde", "evidence": "fiction"},
+    {"id": "outlook", "start": 14, "end": 20, "title": "Was wirst du aufbauen?", "subtitle": "NOXIA | Konzeptstudie", "evidence": "fiction"}
+  ]
+}
